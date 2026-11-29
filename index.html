@@ -268,8 +268,8 @@ const CL={ain:'العين',wahda:'الوحدة',jazira:'الجزيرة',shababah
 // مقاسات الشعارات متوازنة بالحجم الظاهر (من مكتبة الهوية: grid_14)
 const CS={jazira:[188,188],sharjah:[184,213],dhafra:[173,208],ain:[156,225],nasr:[188,188],wahda:[171,221],wasl:[183,219],baniyas:[232,128],hatta:[186,211],khorfakkan:[197,201],shababahli:[195,202],ajman:[217,191],kalba:[187,188],united:[187,187]};
 const crest=(c,s)=>{const [w,h]=CS[c];const f=s/232;return `<img src="assets/crests/${c}.png" alt="${CL[c]}" style="width:${Math.round(w*f)}px;height:${Math.round(h*f)}px;object-fit:contain">`};
-const BAD=['كلب','حمار','زق','خرا','خره','شرموط','منيوك','نيك','قحب','طيز','زب','كس ','كسم','حيوان','تفو','وسخ','لعن'];
-const cleanName=v=>{v=(v||'').replace(/\s+/g,' ').trim();if(!/^[ء-يa-zA-Z ]{2,18}$/.test(v))return '';const t=' '+v+' ';return BAD.some(b=>t.includes(b))?'':v};
+const BAD=['كلب','حمار','زق','خرا','خره','شرموط','منيوك','نيك','قحب','طيز','زب','كس ','كسم','حيوان','تفو','وسخ','لعن',' كسي ',' كسك ',' كسها ','عرص','ديوث','ديوس','منيك','لوطي','خنيث','مخنث','زبي','زبك','fuck','shit','bitch','dick','pussy','sex','porn','slut','whore'];
+const cleanName=v=>{v=(v||'').replace(/\s+/g,' ').trim();if(!/^[ء-يa-zA-Z ]{2,18}$/.test(v))return '';const t=' '+v+' ';const tl=t.toLowerCase();return BAD.some(b=>tl.includes(b))?'':v};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-US');
 const $=id=>document.getElementById(id);
