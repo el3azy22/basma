@@ -126,6 +126,14 @@ section.blk{margin-top:26px}
 .mus .bars{display:flex;gap:2px;align-items:flex-end;height:14px}.mus .bars i{width:3px;background:var(--gold);border-radius:2px;animation:eq 1s infinite ease-in-out}
 .mus .bars i:nth-child(2){animation-delay:.2s}.mus .bars i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.play{display:flex;align-items:center;gap:12px;margin:26px 0 0;padding:14px 14px 14px 12px;border-radius:18px;text-decoration:none;color:var(--ivory);background:linear-gradient(120deg,rgba(0,132,61,.28),rgba(18,56,80,.6) 60%);border:1px solid rgba(215,180,101,.5);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.play .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(7,29,43,.7);border:1px solid rgba(215,180,101,.35)}
+.play .tx{flex:1;min-width:0}
+.play .tx small{display:block;font-size:12px;color:var(--muted)}
+.play .tx b{display:block;font-size:16.5px;color:var(--gold2);margin-top:1px}
+.play .tx span{display:block;font-size:12.5px;color:var(--ivory);opacity:.8;margin-top:2px}
+.play .go{flex:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:12px;background:linear-gradient(135deg,#f3e2b0,var(--gold) 45%,#b58f3e);color:#1d1606;white-space:nowrap}
+.res .play{margin-top:16px}
 .credit{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
 .credit .lab{color:var(--muted);font-size:12.5px}
 .sig{display:inline-flex;align-items:center;gap:10px;padding:5px 5px 5px 20px;border-radius:99px;border:1px solid rgba(215,180,101,.45);background:rgba(255,255,255,.04);text-decoration:none}
@@ -246,6 +254,8 @@ window.__ok=0;
   </section>
 
 
+
+  <a class="play" href="https://el3azy.com" target="_blank" rel="noopener"><span class="ic">⚽</span><span class="tx"><small>تحب الكورة؟ زور</small><b>منصة العازي</b><span>ألعاب دوري أدنوك كل يوم</span></span><span class="go">ادخل</span></a>
 
   <div class="credit"><span class="lab">إنشاء الصفحة</span><a class="sig" href="https://el3azy.com" target="_blank" rel="noopener"><img src="assets/avatar.png" alt="العازي" width="52" height="52"><b>العازي</b><i></i><span>el3azy.com</span></a></div>
 </div>
@@ -738,7 +748,7 @@ async function showResult(){
   toFlow();
   const me=st.me;
   sh.innerHTML=`<div class="sh"><div></div><button class="close" onclick="close_()" aria-label="أغلق">×</button></div><div class="res"><h3 style="margin-top:4px">بصمتك صارت في ${shapeOf(me.k)?FULLN[shapeOf(me.k).key]:'العلم'} ✨</h3><p class="h">شاركها وخلّ ربعك وأهلك يكمّلون العلم وياك</p>${Q.get('share')==='x'&&!INAPP?'<div class="xgo" id="xgo"><b>تغريدتك جاهزة مع صورتك</b><span>دوس الزر واختار X من القائمة</span><button class="btn x" id="shXNow">انشر في X مع صورتك</button></div>':''}<div class="hint" id="saveHint"><b>متصفح التطبيق ما يسمح بحفظ الصور</b><span>افتح بطاقتك في المتصفح، وتقدر تحفظها وتنزلها ستوري على طول</span><button class="btn gold sm" id="openExt">افتح بطاقتي في المتصفح</button><em id="extNote"></em></div><img class="card" id="cardImg" alt="بطاقة بصمتك"><div class="acts">
-  <button class="btn gold" id="shImg">شارك صورتك</button><button class="btn x" id="shX">انشرها في X</button><button class="btn wa" id="shWa">أرسلها واتساب</button><button class="btn ghost st" id="shSt">حمّلها ستوري 📱 <small>سناب · واتساب · إنستغرام</small></button>${USE_NET?'':'<button class="btn ghost" id="again" style="grid-column:1/-1">جرّب مرة ثانية (نسخة التجربة بس)</button>'}</div></div>`;
+  <button class="btn gold" id="shImg">شارك صورتك</button><button class="btn x" id="shX">انشرها في X</button><button class="btn wa" id="shWa">أرسلها واتساب</button><button class="btn ghost st" id="shSt">حمّلها ستوري 📱 <small>سناب · واتساب · إنستغرام</small></button>${USE_NET?'':'<button class="btn ghost" id="again" style="grid-column:1/-1">جرّب مرة ثانية (نسخة التجربة بس)</button>'}</div><a class="play" href="https://el3azy.com" target="_blank" rel="noopener"><span class="ic">⚽</span><span class="tx"><small>تحب الكورة؟ زور</small><b>منصة العازي</b><span>ألعاب دوري أدنوك كل يوم</span></span><span class="go">ادخل</span></a></div>`;
   if($('again'))$('again').onclick=()=>{st.me=null;Object.assign(pick,{e:null,m:null,c:null,name:''});$('mine').classList.remove('on');$('go').textContent='حط بصمتك في العلم 🇦🇪';step1()};
   if($('openExt'))$('openExt').onclick=openExternal; if(INAPP)$('saveHint').classList.add('on');
   const c=await drawCard(me,false); $('cardImg').src=c.toDataURL('image/jpeg',.92);
