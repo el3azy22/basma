@@ -33,7 +33,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);white-space:nowrap}
 .chip.g{color:var(--gold);border-color:rgba(215,180,101,.35)}
-.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ee07a;margin-inline-start:6px;box-shadow:0 0 8px #2ee07a;animation:blink 1.6s infinite}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ee07a;margin-inline-end:7px;vertical-align:middle;box-shadow:0 0 8px #2ee07a;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.35}}
 h1{font-size:46px;line-height:1.45;margin:14px 0 0;padding:.06em 0 .12em;font-weight:700;letter-spacing:0;
  background:linear-gradient(100deg,#fff 0%,var(--gold2) 40%,var(--gold) 55%,#fff 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
@@ -208,7 +208,6 @@ window.__ok=0;
  <small id="bootErr" style="font-size:10px;opacity:.5;direction:ltr"></small></div>
 <div class="wrap">
   <div class="top">
-    <span class="chip g">عيد الاتحاد الـ55 🇦🇪</span>
     <span class="chip" id="count"></span>
   </div>
   <h1>بصمة وطن</h1>
@@ -550,7 +549,7 @@ function render(){
     drawCar(S)}
   $('pbar').style.width=p+'%';
   const left=Math.ceil((new Date('2026-12-02T00:00:00+04:00')-Date.now())/864e5);
-  $('count').innerHTML=left>1?`<i></i>باقي ${left} أيام على العيد`:(left===1?'<i></i>باجر عيد الاتحاد':'<i></i>عيد اتحاد سعيد');
+  $('count').innerHTML=left>1?`<i></i>باقي ${left} أيام على العيد`:(left===1?'<i></i>باجر عيد الاتحاد':'<i></i>عيد الاتحاد 55 🇦🇪');
   // الإمارات بترتيبها الرسمي، بدون ترتيب ولا نسب
   $('race').innerHTML=EMIR.map(([k,n])=>`<div class="emc"><span class="nm">${n}</span><span class="n">${fmt(st.e[k]||0)}</span></div>`).join('');
   // الأندية بترتيب ثابت
